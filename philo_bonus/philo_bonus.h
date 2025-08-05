@@ -72,7 +72,7 @@ typedef struct s_core
 
 void	print_msg(t_philo *philo, t_mode mode);
 void	error_exit(char *msg);
-void	destroy(t_core *core);
+void	destroy(t_core *core, int parent_prc);
 long long	get_time_mc(void);
 void	philo_usleep(t_core *core, long time_ms);
 void	safe_semaphore(t_core *core, t_semcode *scode, char *name);

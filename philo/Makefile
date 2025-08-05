@@ -1,7 +1,7 @@
 CC = -gcc
 CFLAGS = -Wall -Werror -Wextra -g
 LIBS = -lpthread
-#SANITIZE = -fsanitize=thread
+SANITIZE = -fsanitize=thread
 RM = rm -rf
 NAME = philo
 

@@ -6,7 +6,7 @@
 /*   By: menwu <menwu@student.42barcelona.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 22:33:18 by menwu             #+#    #+#             */
-/*   Updated: 2025/08/04 08:35:05 by menwu            ###   ########.fr       */
+/*   Updated: 2025/08/06 00:41:03 by menwu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,5 +72,6 @@ int	parse_input(t_core *core, char **ag)
 	}
 	else
 		core->meal_max_limit = -1;
+	core->end_flag = 0;
 	return (0);
 }

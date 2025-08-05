@@ -17,20 +17,15 @@ void	multi_write(long time, int id, char *str, t_mode mode)
 		len_t++;
 	while (i[len_i])
 		len_i++;
-	write(1, &t, len_t);
+	write(1, t, len_t);
 	write (1, " ", 1);
-	write (1, &i, len_i);
+	write (1, i, len_i);
 	if (str)
 	{
 		while (str[len_str])
 			len_str++;
 	}
-	if (mode == FORK)
-		write (1, " has taken a fork\n", 17);
-	else if (mode == DIED)
-		write (1, " died\n", 5);
-	else
-		write (1, &str, len_str);
+	write (1, str, len_str);
 }
 
 void	print_msg(t_philo *philo, t_mode mode)
@@ -44,13 +39,13 @@ void	print_msg(t_philo *philo, t_mode mode)
 	if (mode == EAT)
 		multi_write(time, philo->id, " is eating\n", EAT);
 	else if (mode == FORK)
-		multi_write(time, philo->id, NULL, FORK);
+		multi_write(time, philo->id, " has taken a fork\n", EAT);
 	else if (mode == SLEEP)
 		multi_write(time, philo->id, " is sleeping\n", SLEEP);
 	else if (mode == THINK)
 		multi_write(time, philo->id, " is thinking\n", THINK);
 	else if (mode == DIED)
-		multi_write(time, philo->id, NULL, DIED);
+		multi_write(time, philo->id, " is died\n", EAT);
 	else
 		printf("Incorrect message type\n");
 	sem_post(philo->sem->write_sem);
@@ -66,5 +61,5 @@ int	main(int ac, char **ag)
 		exit(EXIT_FAILURE);
 	data_init(core);
 	dinner_simu();
-
+	destroy();
 }
